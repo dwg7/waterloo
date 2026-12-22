@@ -35,3 +35,14 @@ The first version used red outlines with a light red fill. Red was hard to see o
 - Roads (subtype `road` only): yellow `#ffd400` over a dark casing, so roads and buildings differ.
 - Line width grows with zoom.
 - This is our own judgement from looking at one area, not a test with many people. The light-over-dark casing on imagery is common in editors and satellite basemaps; the exact colours are our choice.
+
+## 2026-12-23: Move to EqualTiles in one .equat file (maintainer's decision)
+Aim: follow the progress of EqualTiles, keep the know-how, and bring the site back to life. Notes: `docs/equaltiles.md`.
+- Imagery: `.equat` on Source Cooperative, `smartmaps/foil4gr1/waterloo/`. (The request said `foilg4r1`; only `foil4gr1` exists, so we read it as a typo.)
+- Baked from the source GeoTIFF, not from the old Mercator tiles, to avoid resampling twice.
+- `lat: authalic`, as the EqualTiles SPEC says. Norder 18 (about 4.9 cm) matches the 5 cm source.
+- Our own small reader and drawer (`docs/equat.js`), because the public plugin does not read raster bundles. No code was copied from the plugin or from EqualTiles.
+- MapLibre GL JS 6.23.1, globe projection, SRI for the CSS and the main module.
+- Buildings and roads stay on stars as before.
+- The old PMTiles file on stars and the old local data are to be removed after the new site is checked.
+- The sections above about PMTiles and Martin describe the site until 2026-12-23.

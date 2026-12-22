@@ -3,6 +3,7 @@
 Last updated: 2026-10-22 (UTC).
 
 Report by dwg7. This is a trial report, not criticism. Facts and guesses are kept apart.
+Note (2026-12-23): the map now uses EqualTiles instead of the PMTiles described here. See [equaltiles.md](equaltiles.md). This report is kept as written.
 Image: OAM ID `6aae46379ed4c3b5f2d117f9` (Waterloo, Sierra Leone).
 
 ## Facts (2026-10-15, UTC)

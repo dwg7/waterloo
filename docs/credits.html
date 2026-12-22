@@ -19,7 +19,7 @@
 <p><a href="./">← Back to the map</a></p>
 <h1>Credits and thanks</h1>
 <p>This site is a dwg7 activity. It is not an official project of OpenAerialMap (OAM) or HOT.
-We tried the new OAM and show its image on a map. We want to say thank you, and to give correct credit.</p>
+We tried the new OAM and EqualTiles, and show the image on a map. We want to say thank you, and to give correct credit.</p>
 <p class="ja">このサイトは dwg7 の活動であり、OAM や HOT の公式なものではありません。新しい OAM を試し、その画像を地図にしています。感謝と、正確な出典の表示をここに書きます。</p>
 
 <h2>The image</h2>
@@ -39,11 +39,12 @@ We tried the new OAM and show its image on a map. We want to say thank you, and 
 </dl>
 
 <h2>What we changed (license note)</h2>
-<p>We changed the <strong>format</strong>. The original is one large GeoTIFF. We cut it into map tiles
-(WebP, 512 px, zoom 10 to 21, resampled with the Lanczos method) and packed them into a PMTiles file.
-We also tested the PMTiles file that OAM makes itself (zoom 10 to 20, 256 px).
-The pixels were resampled; nothing was added or painted over.</p>
-<p>The tiles we serve are also licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>,
+<p>We changed the <strong>format</strong>. The original is one large GeoTIFF. We cut it into
+<a href="https://equaltiles.org">EqualTiles</a> raster tiles (WebP, 512 px, Norder 8 to 18, cubic resampling)
+and packed them into one <a href="https://github.com/hfu/equat">.equat</a> file.
+The pixels were resampled; nothing was added or painted over. Your browser resamples them again to draw the map.</p>
+<p><a href="https://data.source.coop/smartmaps/foil4gr1/waterloo/waterloo-oam-2026-12.equat">The file</a> (4.3 GB) and its tiles are also
+licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>,
 the same as the source image. If you reuse them, please give the credit above and keep the same license.</p>
 
 <h2>Overture Maps data</h2>
@@ -72,8 +73,11 @@ through tiles already served on stars.optgeo.org. We follow the
     The image, its STAC record and the tile-pack API are open. We could try the PMTiles feature without a sign-in, in the same way any user can.
     A short, clear help text on the API page also helped us. Our trial notes are in
     <a href="https://github.com/dwg7/waterloo/blob/main/docs/oam-pmtiles.md">docs/oam-pmtiles.md</a>; we wrote them as a thank-you and a report, not as criticism.</li>
+  <li><strong>To Kenji Yoshida</strong>, for the <a href="https://github.com/kenjiyoshidahome2026-bit/equaltiles">EqualTiles specification</a>
+    (CC BY 4.0), which our tiles follow.</li>
+  <li><strong>To Source Cooperative</strong>, where the file is hosted.</li>
   <li><strong>To OpenStreetMap contributors and Overture Maps contributors</strong>, for building and sharing the building and road data that we put on top of the image.</li>
-  <li><strong>To the open-source projects</strong> we use: MapLibre GL JS, PMTiles (Protomaps), GDAL, and Martin.</li>
+  <li><strong>To the open-source projects</strong> we use: MapLibre GL JS, PMTiles (Protomaps; the .equat layout is based on it), GDAL, PROJ, and Martin.</li>
 </ul>
 <p class="ja">日本語の補足：撮影者の個人名は公開情報で確認できないため書いていません。OAM のメタデータにある連絡先として Ping Yee さん（HOT）のお名前のみ、公開されている範囲で記しました。</p>
 
