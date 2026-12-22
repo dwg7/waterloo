@@ -3,106 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Waterloo drone imagery (OAM PMTiles)</title>
-<meta name="description" content="High-resolution drone imagery of Waterloo, Sierra Leone (HOT, via OpenAerialMap), with Overture Maps buildings. A dwg7 activity, not an official OAM or HOT project.">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<title>Waterloo drone imagery (EqualTiles)</title>
+<meta name="description" content="High-resolution drone imagery of Waterloo, Sierra Leone (HOT, via OpenAerialMap) as EqualTiles in one .equat file, with Overture Maps buildings. A dwg7 experiment, not an official OAM, HOT or EqualTiles project.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css" integrity="sha384-0VSxjfmKF/t6E4OLAwRKd90fl8AF2H9tSH2JdL/wZEGOZ02aH7SJvhJj29HLYGS8" crossorigin="anonymous">
+<link rel="modulepreload" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs" integrity="sha384-5JKYOf952FMbke/L/yT2gDmThpALZY9TcxlRgcdksJ1g0GtVdCIq46Jn7EqDZqmY" crossorigin="anonymous">
 <style>
-  :root { --bg:#fff; --fg:#1a1a1a; --line:#ccc; --accent:#0b5fa5; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#222; --fg:#eee; --line:#555; --accent:#7db8ee; } }
+  :root { --bg:#fff; --fg:#1a1a1a; --line:#ccc; --accent:#0b5fa5; --warn:#a33; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#222; --fg:#eee; --line:#555; --accent:#7db8ee; --warn:#f99; } }
   html, body { margin:0; height:100%; font:14px/1.4 system-ui, sans-serif; }
   #map { position:absolute; inset:0; }
-  .panel { position:absolute; top:10px; left:10px; max-width:260px; padding:10px 12px;
-           background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; z-index:2; }
-  .panel h1 { font-size:15px; margin:0 0 4px; }
-  .panel p { margin:4px 0; font-size:12px; }
+  .box { position:absolute; z-index:2; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; }
+  .box a { color:var(--accent); }
+  .panel { top:10px; left:10px; width:260px; max-width:calc(100% - 70px); padding:8px 12px; }
+  .panel summary { font-size:15px; font-weight:600; cursor:pointer; }
+  .panel p { margin:6px 0; font-size:12px; }
   .panel label { display:block; margin:6px 0 2px; }
   .panel input[type=range] { width:100%; }
-  .panel a { color:var(--accent); }
-  .credit { position:absolute; left:10px; bottom:26px; max-width:min(420px, calc(100% - 20px)); padding:6px 8px;
-            background:var(--bg); color:var(--fg); opacity:.95; border:1px solid var(--line); border-radius:6px;
-            font-size:11px; z-index:2; }
-  .credit a { color:var(--accent); }
+  .panel button { font:inherit; margin-top:6px; }
+  #status { color:var(--warn); }
+  #status:empty { display:none; }
+  .credit { left:10px; bottom:26px; max-width:min(440px, calc(100% - 20px)); padding:5px 8px; font-size:11px; }
+  @media (max-width: 500px) { .credit { font-size:10px; bottom:8px; } .maplibregl-ctrl-bottom-right { display:none; } }
 </style>
 </head>
 <body>
 <div id="map"></div>
 
-<div class="panel">
-  <h1>Waterloo, Sierra Leone</h1>
-  <p>Drone imagery (about 5 cm) with Overture buildings. A dwg7 activity. Not an official OAM or HOT project.</p>
+<details class="box panel" id="panel" open>
+  <summary>Waterloo, Sierra Leone</summary>
+  <p>Drone imagery (about 5 cm) as <a href="https://equaltiles.org">EqualTiles</a> in one <a href="https://github.com/hfu/equat">.equat</a> file. A dwg7 experiment. Not an official OAM, HOT or EqualTiles project.</p>
   <label><input type="checkbox" id="imgOn" checked> Drone imagery</label>
   <input type="range" id="imgOp" min="0" max="100" value="100" aria-label="Imagery opacity">
   <label><input type="checkbox" id="bldOn" checked> Overture buildings (cyan outline)</label>
   <input type="range" id="bldOp" min="0" max="100" value="100" aria-label="Buildings opacity">
   <label><input type="checkbox" id="roadOn"> Overture roads (yellow)</label>
-  <p><a href="credits.html">Credits and thanks</a> · <a href="https://github.com/dwg7/waterloo/blob/main/docs/oam-pmtiles.md">Report on OAM PMTiles</a></p>
-</div>
+  <label><input type="checkbox" id="gridOn"> EqualTiles grid (white)</label>
+  <button type="button" id="home">Show the whole image</button>
+  <p id="status" role="status">Loading…</p>
+  <p><a href="credits.html">Credits and thanks</a> · <a href="https://github.com/dwg7/waterloo#readme">How this works</a></p>
+</details>
 
-<div class="credit">
+<div class="box credit">
   Imagery: <a href="https://imagery.hotosm.org/browse?lat=8.3302&amp;lon=-13.0693&amp;zoom=17.2&amp;selected_id=6aae46379ed4c3b5f2d117f9">HOT via OpenAerialMap</a>,
   DJI Mini 5 Pro, 2026-02-07 to 2026-06-03,
-  <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; converted to PMTiles by dwg7.
+  <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; converted to EqualTiles by dwg7.
   Buildings and roads: <a href="https://docs.overturemaps.org/attribution">© Overture Maps Foundation</a>,
   <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (ODbL).
 </div>
 
-<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
-<script>
-  // Imagery: the PMTiles file on stars, served as XYZ tiles by Martin (TileJSON gives bounds, zoom and attribution).
-  // (Reading the .pmtiles file directly with the pmtiles library needs CORS for Range requests; see DECISIONS.md.)
+<script type="module">
+  import * as maplibregl from "https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs";
+  import { Equat, protocol } from "./equat.js";
+
+  const DATA = "https://data.source.coop/smartmaps/foil4gr1/waterloo/waterloo-oam-2026-12.equat";
+  // A local copy may be named with ?data= while developing. The public page always reads DATA.
+  const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const url = (local && new URLSearchParams(location.search).get("data")) || DATA;
+
+  const $ = id => document.getElementById(id);
+  const status = text => { $("status").textContent = text; };
+  if (matchMedia("(max-width: 500px)").matches) $("panel").open = false;
+
+  let archive;
+  try {
+    archive = await Equat.open(url);
+    status("");
+  } catch (error) {
+    console.error(error);
+    status("The imagery could not be loaded. Buildings are still shown. Please reload later.");
+    $("panel").open = true;
+  }
+
+  const bounds = archive?.bounds ?? [-13.0856, 8.3010, -13.0141, 8.3754];
+  const sources = {
+    buildings: { type: "vector", url: "https://stars.optgeo.org/overture_buildings" },
+    roads: { type: "vector", url: "https://stars.optgeo.org/overture_transportation" },
+    grid: { type: "geojson", data: { type: "FeatureCollection", features: [] } }
+  };
+  const layers = [{ id: "bg", type: "background", paint: { "background-color": "#d9d6cf" } }];
+  if (archive) {
+    maplibregl.addProtocol("equat", protocol(archive));
+    // The handler always makes 512 px. On a high-density screen, show each at 256 CSS px to stay sharp.
+    const retina = devicePixelRatio > 1.5;
+    sources.imagery = { type: "raster", tiles: ["equat://{z}/{x}/{y}"], tileSize: retina ? 256 : 512,
+                        bounds, minzoom: 10, maxzoom: 21 };
+    layers.push({ id: "imagery", type: "raster", source: "imagery" });
+  }
+  const width = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 14, a, 18, b, 21, c];
+  const roadFilter = ["==", ["get", "subtype"], "road"];
+  // Outlines are a light line over a dark casing, so they stay readable on red roofs, sand, vegetation and shadow.
+  layers.push(
+    { id: "roads-casing", type: "line", source: "roads", "source-layer": "segment", filter: roadFilter,
+      layout: { visibility: "none", "line-join": "round" },
+      paint: { "line-color": "#1b1200", "line-opacity": 0.8, "line-width": width(2, 4.5, 8) } },
+    { id: "roads", type: "line", source: "roads", "source-layer": "segment", filter: roadFilter,
+      layout: { visibility: "none", "line-join": "round" },
+      paint: { "line-color": "#ffd400", "line-width": width(0.8, 2, 4) } },
+    { id: "buildings-casing", type: "line", source: "buildings", "source-layer": "building",
+      layout: { "line-join": "round" },
+      paint: { "line-color": "#0a1a2f", "line-opacity": 0.8, "line-width": width(1.5, 3, 4.5) } },
+    { id: "buildings-line", type: "line", source: "buildings", "source-layer": "building",
+      layout: { "line-join": "round" },
+      paint: { "line-color": "#00e5ff", "line-width": width(0.6, 1.3, 2) } },
+    { id: "grid", type: "line", source: "grid", layout: { visibility: "none" },
+      paint: { "line-color": "#fff", "line-width": 1, "line-opacity": 0.8 } });
+
   const map = new maplibregl.Map({
     container: "map",
     hash: true,
     center: [-13.0693, 8.3302],
     zoom: 16,
     maxZoom: 22,
-    style: {
-      version: 8,
-      sources: {
-        imagery: { type: "raster", url: "https://stars.optgeo.org/waterloo-oam", tileSize: 512 },
-        buildings: { type: "vector", url: "https://stars.optgeo.org/overture_buildings" },
-        roads: { type: "vector", url: "https://stars.optgeo.org/overture_transportation" }
-      },
-      layers: [
-        { id: "bg", type: "background", paint: { "background-color": "#d9d6cf" } },
-        { id: "imagery", type: "raster", source: "imagery" },
-        // Outlines are drawn as a light line over a dark casing, so they stay readable on red roofs,
-        // sand, vegetation and shadow. Cyan and yellow are far from the red-brown and green of the scene,
-        // and stay distinguishable for most colour-blind viewers.
-        { id: "roads-casing", type: "line", source: "roads", "source-layer": "segment",
-          filter: ["==", ["get", "subtype"], "road"], layout: { visibility: "none", "line-join": "round" },
-          paint: { "line-color": "#1b1200", "line-opacity": 0.8,
-                   "line-width": ["interpolate", ["linear"], ["zoom"], 14, 2, 18, 4.5, 21, 8] } },
-        { id: "roads", type: "line", source: "roads", "source-layer": "segment",
-          filter: ["==", ["get", "subtype"], "road"], layout: { visibility: "none", "line-join": "round" },
-          paint: { "line-color": "#ffd400",
-                   "line-width": ["interpolate", ["linear"], ["zoom"], 14, 0.8, 18, 2, 21, 4] } },
-        { id: "buildings-casing", type: "line", source: "buildings", "source-layer": "building",
-          layout: { "line-join": "round" },
-          paint: { "line-color": "#0a1a2f", "line-opacity": 0.8,
-                   "line-width": ["interpolate", ["linear"], ["zoom"], 14, 1.5, 18, 3, 21, 4.5] } },
-        { id: "buildings-line", type: "line", source: "buildings", "source-layer": "building",
-          layout: { "line-join": "round" },
-          paint: { "line-color": "#00e5ff",
-                   "line-width": ["interpolate", ["linear"], ["zoom"], 14, 0.6, 18, 1.3, 21, 2] } }
-      ]
-    }
+    attributionControl: false, // the credit box is always visible
+    style: { version: 8, projection: { type: "globe" }, sources, layers }
   });
-  map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), "top-right");
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
   map.addControl(new maplibregl.ScaleControl(), "bottom-right");
 
-  const $ = id => document.getElementById(id);
-  const vis = (ids, on) => ids.forEach(i => map.setLayoutProperty(i, "visibility", on ? "visible" : "none"));
-  map.on("load", () => {
-    $("imgOn").onchange = e => vis(["imagery"], e.target.checked);
-    $("imgOp").oninput = e => map.setPaintProperty("imagery", "raster-opacity", e.target.value / 100);
-    $("bldOn").onchange = e => vis(["buildings-casing", "buildings-line"], e.target.checked);
-    $("bldOp").oninput = e => {
-      const o = e.target.value / 100;
+  const show = (ids, on) => ids.forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
+  const drawGrid = () => {
+    if (!archive || !$("gridOn").checked) return;
+    const b = map.getBounds(), k = archive.orderFor(Math.round(map.getZoom()), map.getCenter().lat);
+    const box = [Math.max(b.getWest(), bounds[0]), Math.max(b.getSouth(), bounds[1]),
+                 Math.min(b.getEast(), bounds[2]), Math.min(b.getNorth(), bounds[3])];
+    const empty = box[0] > box[2] || box[1] > box[3];
+    map.getSource("grid").setData(empty ? { type: "FeatureCollection", features: [] } : archive.grid(k, box));
+  };
+
+  map.once("load", () => {
+    const inputs = () => {
+      show(["imagery"], $("imgOn").checked);
+      show(["buildings-casing", "buildings-line"], $("bldOn").checked);
+      show(["roads-casing", "roads"], $("roadOn").checked);
+      show(["grid"], $("gridOn").checked);
+      if (archive) map.setPaintProperty("imagery", "raster-opacity", $("imgOp").value / 100);
+      const o = $("bldOp").value / 100;
       map.setPaintProperty("buildings-line", "line-opacity", o);
       map.setPaintProperty("buildings-casing", "line-opacity", o * 0.8);
+      drawGrid();
     };
-    $("roadOn").onchange = e => vis(["roads-casing", "roads"], e.target.checked);
+    for (const input of document.querySelectorAll(".panel input")) input.addEventListener("input", inputs);
+    inputs(); // the browser may restore the form after a reload
+    map.on("moveend", drawGrid);
+  });
+  $("home").addEventListener("click", () => map.fitBounds([[bounds[0], bounds[1]], [bounds[2], bounds[3]]], { padding: 40 }));
+  map.on("error", event => {
+    console.error(event.error);
+    if (event.sourceId === "imagery") status("Some imagery could not be loaded. Move the map to try again.");
   });
 </script>
 </body>

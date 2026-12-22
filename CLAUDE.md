@@ -4,14 +4,14 @@ A small repository. Work through to the end without stopping. Stop and ask the u
 
 ## What this is
 
-A GitHub Pages site (`docs/`) that shows the high-resolution (about 5 cm) drone image of Waterloo, Sierra Leone, from the new OpenAerialMap (OAM) as PMTiles, with Overture Maps vectors on top, using MapLibre GL JS. This is a dwg7 activity. It is not an official OAM or HOT project.
+A GitHub Pages site (`docs/`) that shows the high-resolution (about 5 cm) drone image of Waterloo, Sierra Leone, from the new OpenAerialMap (OAM), with Overture Maps vectors on top, using MapLibre GL JS. This is a dwg7 activity. It is not an official OAM, HOT or EqualTiles project.
 
-Two goals:
+Goals:
 
-1. **Try the new OAM PMTiles feature for real and record the facts** in `docs/oam-pmtiles.md`.
+1. **Try things for real and record the facts.** First the OAM PMTiles feature (`docs/oam-pmtiles.md`, 2026-10). Since 2026-12: keep the site up to date with [EqualTiles](https://equaltiles.org), and write down the know-how of doing so.
 2. **Thank the people who made the image**, with accurate credit (`docs/credits.html`, `README.md`).
 
-Background: UNopenGIS/7 issues #1023 (and #1019).
+Background: UNopenGIS/7 issues #1023 (closed 2026-11-26) and #1019.
 
 ## The image (re-verify at the start of each task)
 
@@ -21,19 +21,20 @@ Background: UNopenGIS/7 issues #1023 (and #1019).
 - New OAM: `https://imagery.hotosm.org/browse?lat=8.3302&lon=-13.0693&zoom=17.2&selected_id=6aae46379ed4c3b5f2d117f9`
 - uMap: `https://umap.hotosm.org/en/map/waterloo-open-drone-imagery_6651`
 
-## Tasks
+## How it is built (2026-12)
 
-1. Get the PMTiles from new OAM (packager API), download it once, and record everything in `docs/oam-pmtiles.md`: URL and steps, size, SHA-256, date, `pmtiles show` output (tile format, zoom, bounds, metadata), what went as expected, what was hard, what is unknown. Separate fact from guess. Write as a calm, specific report from someone who tried it. Not as criticism.
-2. Place the PMTiles on stars (stars.optgeo.org). **STOP** and ask the user if the way to place it (location, martin config, access) is unclear.
-3. `docs/index.html`: MapLibre GL JS + pmtiles library, versions pinned in the CDN URL, no build step. Layers: OAM imagery (from stars), Overture buildings (`https://stars.optgeo.org/overture_buildings/{z}/{x}/{y}`; read the TileJSON for source-layer names and zoom range), optionally other Overture themes already on stars (never create new ones). Start on Waterloo. Let the user compare imagery and buildings (opacity or show/hide). Always show attribution on the map.
-4. `docs/credits.html` and `README.md`: image credit (provider, dates, aircraft, resolution, CC BY-SA 4.0 with link to the legal text, link to the OAM page); tiles we distribute are also CC BY-SA 4.0 and we say the format was changed to PMTiles; Overture license and attribution per theme (include "© OpenStreetMap contributors" where OSM-derived data is included), following Overture's official guidance; sincere, concrete thanks. Only facts that can be verified in public information. Personal names only as far as OAM or HOT publish them. Plain English: short sentences, no idioms. Japanese notes are welcome.
+- Data: one `.equat` file (EqualTiles raster tiles, authalic WGS84), made by `tools/equat_bake.py` from the source GeoTIFF, hosted on Source Cooperative under `smartmaps/foil4gr1/waterloo/`. Upload with the `source-coop` profile of the AWS CLI. Never run `source-coop login` yourself. Do not overwrite a published file; use a new date in the name.
+- Page: `docs/index.html` and `docs/equat.js`. No build step. MapLibre GL JS from a CDN with a pinned version and SRI.
+- Vectors: `overture_buildings` and `overture_transportation` on stars.optgeo.org. Never create or change tiles on stars for these.
+- Attribution is always visible on the map. `docs/credits.html` keeps: provider, dates, aircraft, resolution, CC BY-SA 4.0 with a link to the legal text, the OAM page, and that we changed the format. Tiles we distribute are also CC BY-SA 4.0. Plain English: short sentences, no idioms.
+- Test locally with a server that supports HTTP Range.
 
 ## Rules
 
 - **Do not contact anyone outside.** No messages to OAM or HOT people, no GitHub issues or comments. The user checks and sends. Drafts go in `drafts/` (must be fine to be public).
 - **No annotations that identify a person from the imagery.** No marks or text pointing to houses or people. Just show the map.
 - **Mind the load on servers.** Do not download big files repeatedly. Download once, then use the local copy. Do not hammer the packager API.
-- **Pin versions.** MapLibre GL JS and pmtiles are pinned in the CDN URL.
+- **Pin versions.** MapLibre GL JS is pinned in the CDN URL.
 - Commit author email must be `18297+hfu@users.noreply.github.com`.
 - Reply to the user in Japanese (polite). Repository content is English (Japanese notes allowed).
 
