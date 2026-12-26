@@ -44,5 +44,8 @@ Aim: follow the progress of EqualTiles, keep the know-how, and bring the site ba
 - Our own small reader and drawer (`docs/equat.js`), because the public plugin does not read raster bundles. No code was copied from the plugin or from EqualTiles.
 - MapLibre GL JS 6.23.1, globe projection, SRI for the CSS and the main module.
 - Buildings and roads stay on stars as before.
-- The old PMTiles file on stars and the old local data are to be removed after the new site is checked.
+- The old PMTiles file on stars and the old local data (source GeoTIFF, tiles, work files) were removed on 2026-12-23, after the new site was checked and the maintainer agreed. To bake again, download the source from OAM again (about 4.7 GB).
 - The sections above about PMTiles and Martin describe the site until 2026-12-23.
+
+## 2026-12-27: The agent reviews and merges our own pull requests (maintainer's decision)
+Adopts D22 of dwg7/cafebabe. The rule and its limits are in `CLAUDE.md`, "Pull requests".
