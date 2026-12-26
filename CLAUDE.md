@@ -38,6 +38,15 @@ Background: UNopenGIS/7 issues #1023 (closed 2026-11-26) and #1019.
 - Commit author email must be `18297+hfu@users.noreply.github.com`.
 - Reply to the user in Japanese (polite). Repository content is English (Japanese notes allowed).
 
+## Pull requests (D22 of dwg7/cafebabe, adopted by the maintainer on 2026-12-27)
+
+"Make mistakes early, fix them early." Every change goes through a pull request, and **the agent reviews and merges it**. This covers only this repository and our own pull requests, not those of outside people.
+
+- Before merging: read the diff again. Run the tests and checks that exist; do not merge if they fail. Write in the pull request what was checked and what was not. A push to this public repository publishes at once, so check for secrets and private content before pushing.
+- After merging: check the live page. If it is broken, open and merge a revert or a fix, and record what went wrong. Tell the maintainer briefly what was merged.
+- Still needs the maintainer's approval: publishing, replacing or deleting data; rewriting history and force push; work on production hosts (the automatic GitHub Pages publish is part of merging); sending anything to outside people; changes to cost, permissions or settings.
+- For a change that affects published data, a review by a second context is recommended.
+
 ## Documents
 
 - `README.md`: what this repo is (English, easy). First lines say this is a dwg7 activity and not official OAM or HOT. Link to the map page, credits, thanks, and #1023.
